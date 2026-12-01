@@ -34,22 +34,22 @@
         <div style="border:1px solid black;" />
         <br />
 
-        <t t-if="doc.partner_id.package_label_address_id">
+        <t t-if="doc.originator_partner_id">
           <div style="text-align: left; vertical-align: middle; line-height: 30px;">
-            <span t-esc="doc.partner_id.package_label_address_id.name" />
+            <span t-esc="doc.originator_partner_id.name" />
             <br />
             <br />
-            <t t-if="doc.partner_id.package_label_address_id.street">
-                    <span t-esc="doc.partner_id.package_label_address_id.street" />,
+            <t t-if="doc.originator_partner_id.street">
+                    <span t-esc="doc.originator_partner_id.street" />,
                 </t>
-            <span t-esc="doc.partner_id.package_label_address_id.zip" />
-            <span t-esc="doc.partner_id.package_label_address_id.city" />
+            <span t-esc="doc.originator_partner_id.zip" />
+            <span t-esc="doc.originator_partner_id.city" />
           </div>
           <br />
-        </t>
 
-        <div style="border:1px solid black;" />
-        <br />
+          <div style="border:1px solid black;" />
+          <br />
+        </t>
 
         <div style="text-align: left; vertical-align: middle; line-height: 30px;">
           <span t-esc="doc.partner_id.name" />

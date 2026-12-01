@@ -21,7 +21,7 @@
 {
     "name": "Package Label customization",
     "summary": "Package Label customization",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.1.0",
     "category": "Stock",
     "website": "https://github.com/tawasta/stock",
     "author": "Futural",
@@ -30,13 +30,13 @@
     "installable": True,
     "depends": [
         "delivery_package_number",
+        "sale_order_edi_import_ubl_originator",
         "stock_picking_sscc",
     ],
     "data": [
         "data/paperformat.xml",
         "report/package_label_template.xml",
         "report/package_label.xml",
-        "views/res_partner.xml",
         "views/stock_picking.xml",
     ],
 }
