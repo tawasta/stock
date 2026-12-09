@@ -32,7 +32,7 @@ Changelog
 
 * 19.0.1.0.1: Fix missing barcode column on done delivery slips that print
   lot/serial numbers. Remove the unneeded dependency on ``delivery``.
-* 19.0.1.0.0: Added option to show product barcodes on delivery slip print's
+* 19.0.1.0.0: Added option to show scannable product barcodes on delivery slip print's
   lines. During migration from v17 to v19.
 
 Credits

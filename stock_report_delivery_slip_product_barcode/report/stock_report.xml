@@ -20,14 +20,23 @@
       </th>
     </xpath>
 
-    <xpath expr="//table[@name='stock_move_table']/tbody/tr/td[1]" position="before">
+    <!-- Anchor on the product cell instead of td[1]: other modules (e.g. OCA
+         stock_picking_line_sequence) may prepend their own first column, in which
+         case td[1] would shift the EAN cell out of order with its header. -->
+    <xpath
+      expr="//table[@name='stock_move_table']/tbody//span[@t-field='move.product_id']/.."
+      position="before"
+    >
       <td name="td_sm_barcode" class="text-center">
-        <span
-          t-if="barcode_as_image"
-          t-field="move.product_id.barcode"
-          t-options="{'widget': 'barcode', 'symbology': 'auto', 'width': 200, 'height': 46, 'humanreadable': 1}"
-        />
-        <span t-else="" t-field="move.product_id.barcode" />
+        <div t-if="barcode_as_image">
+          <span
+            t-field="move.product_id.barcode"
+            t-options="{'widget': 'barcode', 'symbology': 'auto', 'width': 200, 'height': 46, 'humanreadable': 0}"
+          />
+        </div>
+        <div>
+          <span t-field="move.product_id.barcode" />
+        </div>
       </td>
     </xpath>
 
@@ -47,14 +56,20 @@
     id="stock_report_delivery_aggregated_move_lines"
     inherit_id="stock.stock_report_delivery_aggregated_move_lines"
   >
-    <xpath expr='//tr[@t-as="line"]/td[1]' position="before">
-      <td name="td_sm_barcode" class="text-center">
-        <span
-          t-if="barcode_as_image"
-          t-out="aggregated_lines[line]['barcode']"
-          t-options="{'widget': 'barcode', 'symbology': 'auto', 'width': 200, 'height': 46, 'humanreadable': 1}"
-        />
-        <span t-else="" t-out="aggregated_lines[line]['barcode']" />
+    <xpath
+      expr='//tr[@t-as="line"]/td[.//span[@t-out="aggregated_lines[line][&apos;name&apos;]"]]'
+      position="before"
+    >
+      <td name="td_sml_barcode" class="text-center">
+        <div t-if="barcode_as_image">
+          <span
+            t-out="aggregated_lines[line]['barcode']"
+            t-options="{'widget': 'barcode', 'symbology': 'auto', 'width': 200, 'height': 46, 'humanreadable': 0}"
+          />
+        </div>
+        <div>
+          <span t-out="aggregated_lines[line]['barcode']" />
+        </div>
       </td>
     </xpath>
   </template>
@@ -66,12 +81,15 @@
   >
     <xpath expr="//span[@t-field='move_line.product_id']/.." position="before">
       <td name="td_sml_barcode" class="text-center">
-        <span
-          t-if="barcode_as_image"
-          t-field="move_line.product_id.barcode"
-          t-options="{'widget': 'barcode', 'symbology': 'auto', 'width': 200, 'height': 46, 'humanreadable': 1}"
-        />
-        <span t-else="" t-field="move_line.product_id.barcode" />
+        <div t-if="barcode_as_image">
+          <span
+            t-field="move_line.product_id.barcode"
+            t-options="{'widget': 'barcode', 'symbology': 'auto', 'width': 200, 'height': 46, 'humanreadable': 0}"
+          />
+        </div>
+        <div>
+          <span t-field="move_line.product_id.barcode" />
+        </div>
       </td>
     </xpath>
   </template>
