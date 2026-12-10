@@ -88,8 +88,10 @@
                 <field
                     name="inventory_quantity"
                     widget="counted_quantity_widget"
+                    force_save="1"
                     readonly="1"
                 />
+                <field name="qty_to_remove" force_save="1" />
                 <field
                     name="inventory_diff_quantity"
                     string="Difference"
