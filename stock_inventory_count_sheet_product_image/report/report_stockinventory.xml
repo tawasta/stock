@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <template id="report_inventory" inherit_id="stock.report_inventory">
+        <xpath
+            expr="//th[@groups='stock.group_stock_multi_locations']"
+            position="after"
+        >
+            <th name="th_image"><strong>Image</strong></th>
+        </xpath>
+
+        <!-- The location name spans the location, image and product columns -->
+        <xpath
+            expr="//tr[@groups='stock.group_stock_multi_locations']/td[@colspan='2']"
+            position="attributes"
+        >
+            <attribute name="colspan">3</attribute>
+        </xpath>
+
+        <xpath expr="//td[span[@t-field='line.product_id']]" position="before">
+            <td name="td_image">
+                <img
+                    t-if="line.product_id.image_128"
+                    t-att-src="image_data_uri(line.product_id.image_128)"
+                    class="o_count_sheet_product_image"
+                    alt="Product image"
+                />
+            </td>
+        </xpath>
+    </template>
+</odoo>
