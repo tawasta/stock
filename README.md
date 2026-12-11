@@ -22,6 +22,7 @@ addon | version | maintainers | summary
 [stock_hide_packing_buttons](stock_hide_packing_buttons/) | 17.0.1.0.0 |  | Hides "put in pack" buttons
 [stock_inventory_adjustment_domain_company](stock_inventory_adjustment_domain_company/) | 17.0.1.0.1 |  | Show stock locations without company in inventory adjustments
 [stock_inventory_adjustments_for_same_location](stock_inventory_adjustments_for_same_location/) | 17.0.1.0.0 |  | Multiple open adjustments are enabled for a same location
+[stock_inventory_count_sheet_product_image](stock_inventory_count_sheet_product_image/) | 17.0.1.0.0 |  | Show the product image on the inventory count sheet
 [stock_inventory_count_sheet_sort_by_product](stock_inventory_count_sheet_sort_by_product/) | 17.0.1.0.0 |  | Inventory Count Sheet – sort quants by their product _order -attribute
 [stock_inventory_include_exhausted](stock_inventory_include_exhausted/) | 17.0.1.1.0 |  | Option to automatically add rows for exhausted products when doing inventory
 [stock_inventory_internal_use](stock_inventory_internal_use/) | 17.0.1.0.2 |  | Stock Inventory view for internal use
