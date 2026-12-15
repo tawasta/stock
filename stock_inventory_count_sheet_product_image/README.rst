@@ -9,6 +9,9 @@ Inventory Count Sheet: Product Image
 * Adds an image column to the inventory count sheet, before the product column.
 * The image helps to recognise the product while counting. The cell is empty if
   the product has no image.
+* Odoo does not resize GIF images, so the sheet shows a small PNG of the first
+  frame of a GIF instead of the original file. Large GIF images would otherwise
+  make the printed sheet end after a few pages.
 
 Configuration
 =============
