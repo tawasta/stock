@@ -21,7 +21,7 @@
 {
     "name": "Inventory Count Sheet: Product Image",
     "summary": "Show the product image on the inventory count sheet",
-    "version": "17.0.1.0.0",
+    "version": "17.0.1.0.1",
     "category": "Stock",
     "website": "https://github.com/tawasta/stock",
     "author": "Futural",

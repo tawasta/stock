@@ -18,9 +18,13 @@
 
         <xpath expr="//td[span[@t-field='line.product_id']]" position="before">
             <td name="td_image">
+                <t
+                    t-set="product_image"
+                    t-value="line.product_id._get_count_sheet_image()"
+                />
                 <img
-                    t-if="line.product_id.image_128"
-                    t-att-src="image_data_uri(line.product_id.image_128)"
+                    t-if="product_image"
+                    t-att-src="image_data_uri(product_image)"
                     class="o_count_sheet_product_image"
                     alt="Product image"
                 />
