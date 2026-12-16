@@ -29,7 +29,7 @@
 
         <setting
           id="hide_delivery_slip_report_name"
-          help="Hide picking's name on Delivery Slip print"
+          help="Hide the picking type label and the picking's name on Delivery Slip print"
         >
           <field name="hide_delivery_slip_report_name" />
         </setting>

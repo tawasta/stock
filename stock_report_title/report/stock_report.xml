@@ -10,16 +10,15 @@
       </t>
     </xpath>
 
-    <!-- expr="//h2" doesn't work for some reason -->
-    <xpath expr="//h2//span" position="attributes">
-      <attribute
-        name="t-att-class"
-      >'{}'.format('d-none' if o.company_id.hide_delivery_slip_report_name else '')</attribute>
-    </xpath>
-
+    <!-- Since 19.0 the h2 holds two spans: the picking type label
+         (o.picking_type_id._get_code_report_name()) and the picking name.
+         View inheritance patches only the first node an xpath matches, so an
+         attribute per span is not possible here; gating the whole h2 hides
+         both, which is the intent of the setting. -->
     <xpath expr="//h2" position="attributes">
       <attribute name="class">col-12</attribute>
       <attribute name="style">float: left;</attribute>
+      <attribute name="t-if">not o.company_id.hide_delivery_slip_report_name</attribute>
     </xpath>
   </template>
 
