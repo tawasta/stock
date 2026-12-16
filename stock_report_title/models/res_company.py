@@ -18,7 +18,7 @@ class ResCompany(models.Model):
         default=True,
     )
     hide_delivery_slip_report_name = fields.Boolean(
-        string="Hide delivery slip report name",
+        string="Hide delivery slip header",
         default=False,
     )
     hide_picking_name = fields.Boolean(

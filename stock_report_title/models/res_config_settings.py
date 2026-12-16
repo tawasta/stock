@@ -21,7 +21,7 @@ class ResConfigSettings(models.TransientModel):
         readonly=False,
     )
     hide_delivery_slip_report_name = fields.Boolean(
-        string="Hide delivery slip report name",
+        string="Hide delivery slip header",
         related="company_id.hide_delivery_slip_report_name",
         readonly=False,
     )
