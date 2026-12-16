@@ -43,6 +43,9 @@ Known issues / Roadmap
 * The partner's "Valued picking" setting is hidden and has no effect: whether
   prices are printed depends only on the chosen print. The standard
   "Delivery Slip" print never shows prices, regardless of the partner.
+* There are 6 finnish translations for template coming from stock_picking_report_valued.
+  Need to be omitted from this module when OCA adds the translations to 
+  stock_picking_report_valued.
 
 Credits
 =======
