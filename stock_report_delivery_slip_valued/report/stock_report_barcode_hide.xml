@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+  <!-- The "with prices, no barcodes" print sets delivery_slip_no_barcode in
+       the document's context. These extensions gate the EAN cells injected by
+       stock_report_delivery_slip_product_barcode on that flag, so only that
+       print hides the barcodes; the other prints render unchanged. -->
+  <template
+    id="report_delivery_document_no_barcode"
+    inherit_id="stock_report_delivery_slip_product_barcode.report_delivery_document"
+  >
+    <xpath expr="//th[@name='th_sm_barcode']" position="attributes">
+      <attribute
+        name="t-if"
+      >not o.env.context.get('delivery_slip_no_barcode')</attribute>
+    </xpath>
+    <xpath expr="//td[@name='td_sm_barcode']" position="attributes">
+      <attribute
+        name="t-if"
+      >not o.env.context.get('delivery_slip_no_barcode')</attribute>
+    </xpath>
+    <xpath expr="//th[@name='th_sml_barcode']" position="attributes">
+      <attribute
+        name="t-if"
+      >not o.env.context.get('delivery_slip_no_barcode')</attribute>
+    </xpath>
+  </template>
+
+  <template
+    id="stock_report_delivery_aggregated_move_lines_no_barcode"
+    inherit_id="stock_report_delivery_slip_product_barcode.stock_report_delivery_aggregated_move_lines"
+  >
+    <xpath expr="//td[@name='td_sml_barcode']" position="attributes">
+      <attribute
+        name="t-if"
+      >not o.env.context.get('delivery_slip_no_barcode')</attribute>
+    </xpath>
+  </template>
+
+  <template
+    id="stock_report_delivery_has_serial_move_line_no_barcode"
+    inherit_id="stock_report_delivery_slip_product_barcode.stock_report_delivery_has_serial_move_line"
+  >
+    <xpath expr="//td[@name='td_sml_barcode']" position="attributes">
+      <attribute
+        name="t-if"
+      >not o.env.context.get('delivery_slip_no_barcode')</attribute>
+    </xpath>
+  </template>
+</odoo>
