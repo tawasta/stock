@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+  <template
+    id="report_delivery_document_scheduled_date_label"
+    inherit_id="stock.report_delivery_document"
+  >
+    <!-- Hide the whole scheduled date block (label + value) when the setting is off -->
+    <xpath expr="//div[@name='div_sched_date']" position="attributes">
+      <attribute
+        name="t-if"
+      >o.state and o.company_id.show_scheduled_date_on_delivery_slip</attribute>
+    </xpath>
+
+    <!-- Replace the static 'Shipping Date' text with the translatable custom label -->
+    <xpath expr="//div[@name='div_sched_date']/strong" position="attributes">
+      <attribute
+        name="t-out"
+      >o.company_id.delivery_slip_scheduled_date_label or 'Shipping Date'</attribute>
+    </xpath>
+  </template>
+</odoo>

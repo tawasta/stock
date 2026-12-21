@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+  <record id="res_config_settings_view_form" model="ir.ui.view">
+    <field
+      name="name"
+    >res.config.settings.view.form.delivery.slip.scheduled.date</field>
+    <field name="model">res.config.settings</field>
+    <field name="inherit_id" ref="stock.res_config_settings_view_form" />
+    <field name="arch" type="xml">
+      <setting id="warning_info" position="after">
+        <setting
+          id="delivery_slip_scheduled_date"
+          string="Delivery Slip Scheduled Date"
+          help="Show or hide the scheduled date on the Delivery Slip report, and customize the term used for its label."
+        >
+          <field name="show_scheduled_date_on_delivery_slip" />
+          <div
+            class="content-group"
+            invisible="not show_scheduled_date_on_delivery_slip"
+          >
+            <div class="mt8">
+              <label
+                for="delivery_slip_scheduled_date_label"
+                string="Label"
+                class="o_light_label me-2"
+              />
+              <field name="delivery_slip_scheduled_date_label" />
+            </div>
+          </div>
+        </setting>
+      </setting>
+    </field>
+  </record>
+</odoo>
